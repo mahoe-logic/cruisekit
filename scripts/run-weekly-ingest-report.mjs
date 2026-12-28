@@ -7,7 +7,7 @@
  * failures are collected as warnings so a single blocked supplier does not
  * hide the rest of the weekly signal.
  *
- * Default deny: only providers approved in data/fare-verification-policy.json
+ * Default deny: only providers named in data/weekly-ingest-allowlist.json
  * are ingested or reviewed. Held providers are listed in the report, not run.
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -19,6 +19,7 @@ import { splitProvidersByAccess } from "./lib/weekly-ingest-gate.mjs";
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const reportDir = resolve(repoRoot, "data/reports");
 const policyPath = resolve(repoRoot, "data/fare-verification-policy.json");
+const allowlistPath = resolve(repoRoot, "data/weekly-ingest-allowlist.json");
 const allProviders = [
   "azamara",
   "carnival",
@@ -118,7 +119,8 @@ function runReview(review) {
 
 async function main() {
   const policy = JSON.parse(await readFile(policyPath, "utf8"));
-  const { approved: providers, held } = splitProvidersByAccess(allProviders, policy);
+  const allowlist = JSON.parse(await readFile(allowlistPath, "utf8"));
+  const { approved: providers, held } = splitProvidersByAccess(allProviders, allowlist, policy);
   const reviews = allReviews.filter((review) => providers.includes(review.provider));
 
   console.log(`Approved providers: ${providers.join(", ") || "none"}`);

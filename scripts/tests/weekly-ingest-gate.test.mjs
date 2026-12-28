@@ -11,7 +11,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (file) => readFile(resolve(root, file), "utf8");
 
 /** Runs the real runner in a temp repo with a fake pnpm that only logs its arguments. */
-async function runWeekly(t, policyText) {
+async function runWeekly(t, allowlistText, policyText) {
   const dir = await mkdtemp(resolve(tmpdir(), "weekly-gate-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   await mkdir(resolve(dir, "scripts/lib"), { recursive: true });
@@ -21,6 +21,7 @@ async function runWeekly(t, policyText) {
     await cp(resolve(root, file), resolve(dir, file));
   }
   await writeFile(resolve(dir, "data/fare-verification-policy.json"), policyText);
+  await writeFile(resolve(dir, "data/weekly-ingest-allowlist.json"), allowlistText);
   const log = resolve(dir, "calls.log");
   await writeFile(log, "");
   await writeFile(resolve(dir, "bin/pnpm"), '#!/bin/sh\necho "$*" >> "$CALL_LOG"\n');
@@ -34,53 +35,46 @@ async function runWeekly(t, policyText) {
   return { run, calls, report };
 }
 
-test("only approved access with a contract version passes the gate", () => {
-  const { approved, held } = splitProvidersByAccess(
-    ["ok", "no-contract", "blank-contract", "review", "blocked", "typo", "absent", "toString"],
-    {
-      providers: {
-        ok: { access: "approved", contractVersion: "v1" },
-        "no-contract": { access: "approved", contractVersion: null },
-        "blank-contract": { access: "approved", contractVersion: " " },
-        review: { access: "review-required", contractVersion: "v1" },
-        blocked: { access: "blocked", contractVersion: "v1" },
-        typo: { access: "Approved", contractVersion: "v1" },
-      },
-    },
-  );
-  assert.deepEqual(approved, ["ok"]);
-  assert.deepEqual(held.map((entry) => entry.provider), ["no-contract", "blank-contract", "review", "blocked", "typo", "absent", "toString"]);
-  assert.equal(held.find((entry) => entry.provider === "absent").access, "missing");
-  for (const bad of [null, {}, { providers: [] }]) assert.throws(() => splitProvidersByAccess(["ok"], bad));
+const policyFile = "data/fare-verification-policy.json";
+const allowlistFile = "data/weekly-ingest-allowlist.json";
+const allow = (...providers) => ({ schemaVersion: 1, approved: providers.map((provider) => ({ provider, source: "synthetic" })) });
+
+test("a provider passes only when allowlisted and not blocked by policy", () => {
+  const policy = { providers: { listed: { access: "review-required" }, blocked: { access: "blocked" }, unlisted: { access: "approved" } } };
+  const all = ["listed", "blocked", "unlisted", "no-policy"];
+  const { approved, held } = splitProvidersByAccess(all, allow("listed", "blocked", "no-policy"), policy);
+  assert.deepEqual(approved, ["listed"]);
+  assert.deepEqual(held.map((entry) => entry.provider), ["blocked", "unlisted", "no-policy"]);
+  assert.deepEqual(splitProvidersByAccess(all, allow(), policy).approved, []);
+
+  const noSource = { schemaVersion: 1, approved: [{ provider: "listed" }] };
+  for (const bad of [null, {}, { schemaVersion: 1, approved: "listed" }, allow("typo"), noSource]) {
+    assert.throws(() => splitProvidersByAccess(all, bad, policy));
+  }
+  assert.throws(() => splitProvidersByAccess(all, allow("listed"), {}));
 });
 
-test("weekly runner starts nothing for providers the recorded policy does not approve", async (t) => {
-  const policyText = await read("data/fare-verification-policy.json");
-  const approved = Object.entries(JSON.parse(policyText).providers)
-    .filter(([, entry]) => entry.access === "approved" && entry.contractVersion)
-    .map(([provider]) => provider);
-  const { run, calls, report } = await runWeekly(t, policyText);
+test("recorded allowlist starts Carnival and nothing else", async (t) => {
+  const { run, calls, report } = await runWeekly(t, await read(allowlistFile), await read(policyFile));
   assert.equal(run.status, 0, run.stderr);
-  const contacted = new Set(calls.map((call) => call.split(":").at(-1)));
-  assert.deepEqual([...contacted].sort(), approved.sort());
+  assert.deepEqual(calls, ["run data:ingest:carnival", "run data:review:carnival"]);
   const json = JSON.parse(await report("json"));
-  assert.equal(json.providers.length + json.heldProviders.length, 9);
-  if (approved.length === 0) assert.match(await report("md"), /No provider is approved, so nothing was collected/);
+  assert.deepEqual(json.providers, ["carnival"]);
+  assert.equal(json.heldProviders.length, 8);
 });
 
-test("weekly runner ingests and reviews only the approved provider", async (t) => {
-  const policy = JSON.parse(await read("data/fare-verification-policy.json"));
-  for (const entry of Object.values(policy.providers)) Object.assign(entry, { access: "review-required", contractVersion: null });
-  Object.assign(policy.providers.azamara, { access: "approved", contractVersion: "synthetic-v1" });
-  const { run, calls, report } = await runWeekly(t, JSON.stringify(policy));
+test("empty allowlist starts nothing and says so", async (t) => {
+  const { run, calls, report } = await runWeekly(t, JSON.stringify(allow()), await read(policyFile));
   assert.equal(run.status, 0, run.stderr);
-  assert.deepEqual(calls, ["run data:ingest:azamara", "run data:review:azamara"]);
-  assert.equal(JSON.parse(await report("json")).heldProviders.length, 8);
+  assert.deepEqual(calls, []);
+  assert.match(await report("md"), /No provider is approved, so nothing was collected/);
 });
 
-test("weekly runner stops before any provider when the policy is unreadable", async (t) => {
-  for (const text of ["not json", "{}"]) {
-    const { run, calls } = await runWeekly(t, text);
+test("weekly runner stops before any provider when either file is unusable", async (t) => {
+  const policy = await read(policyFile);
+  const allowlist = await read(allowlistFile);
+  for (const [a, p] of [["not json", policy], ["{}", policy], [allowlist, "not json"], [allowlist, "{}"]]) {
+    const { run, calls } = await runWeekly(t, a, p);
     assert.notEqual(run.status, 0);
     assert.deepEqual(calls, []);
   }

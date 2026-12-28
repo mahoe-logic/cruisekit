@@ -2,10 +2,11 @@
 
 ## 2026-12-28 — weekly ingest gated to approved providers, in draft (ops-board #205)
 
-`run-weekly-ingest-report.mjs` now contacts only providers that
-`data/fare-verification-policy.json` records as `access: "approved"` with a
-`contractVersion`. No provider meets that today, so all nine are held and a
-manual run collects nothing until a source approval is recorded in that file.
+`run-weekly-ingest-report.mjs` now contacts only providers named in
+`data/weekly-ingest-allowlist.json`. It names `carnival` only, for one manual
+run Theo triggers after merge; the other eight are held.
+`fare-verification-policy.json` is unchanged, so no fare is approved for the
+verification ledger.
 The weekly-ingest job is pinned to `ubuntu-24.04` (supersedes draft #85). The
 Monday cron stays parked (ops-board #82, #83). PR Checks stays red on overdue
 price facts, which this work does not touch. Not merged.

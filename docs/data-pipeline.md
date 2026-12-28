@@ -289,9 +289,10 @@ records without committing generated files, so expired sailings age out of the
 live `/data/bundles/` output automatically.
 
 The weekly ingest job is default deny. It runs a provider's importer and staging
-review only when `data/fare-verification-policy.json` records that provider as
-`access: "approved"` with a non-empty `contractVersion`. Every other provider,
-including `review-required`, is listed as held in the report and not contacted.
+review only when `data/weekly-ingest-allowlist.json` names that provider with an
+approval `source`, and never when `data/fare-verification-policy.json` marks it
+`blocked`. Every other provider is listed as held in the report and not
+contacted. Being on this list does not approve fares for the verification ledger.
 
 The weekly ingest job also runs the provider staging-review tools and then runs
 the production freshness gate. Public sailing fare checks are expected to be no
