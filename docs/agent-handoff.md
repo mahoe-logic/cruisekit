@@ -1,5 +1,15 @@
 # CruiseKit Shared Agent Handoff — Web and Backend
 
+## 2026-12-28 — weekly ingest gated to approved providers, in draft (ops-board #205)
+
+`run-weekly-ingest-report.mjs` now contacts only providers that
+`data/fare-verification-policy.json` records as `access: "approved"` with a
+`contractVersion`. No provider meets that today, so all nine are held and a
+manual run collects nothing until a source approval is recorded in that file.
+The weekly-ingest job is pinned to `ubuntu-24.04` (supersedes draft #85). The
+Monday cron stays parked (ops-board #82, #83). PR Checks stays red on overdue
+price facts, which this work does not touch. Not merged.
+
 ## 2026-12-23 — group access rules tightened in draft (ops-board #163)
 
 `findGroupByInvite` now writes a 10-minute join pass to `groupJoinPasses/{uid}`

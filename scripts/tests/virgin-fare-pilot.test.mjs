@@ -68,10 +68,10 @@ test("terms failure and changed terms stop collection rather than activate an un
     assert.equal(report.access.status, denied ? "terms-unavailable" : "terms-review-inconclusive"); assert.equal(report.fareRequests, 0); assert.equal(requests, 1);
   }
 });
-test("existing discovery runner and all discovery importers remain identical to production", async () => {
+test("all discovery importers remain identical to production", async () => {
   // SHA-256 of exact production files at c0e6390c; no Git history needed in CI.
+  // The weekly runner now has a provider gate; weekly-ingest-gate.test.mjs covers it.
   const expected = {
-  "scripts/run-weekly-ingest-report.mjs": "229a893b03c6b343d9246084c2a6de7a626111d6e7782e187afa1431b1512bbe",
   "scripts/ingest/azamara.mjs": "406261a98c114b07fef5d5705ab090d3654ea0bd2361c4a4be512c15e0e2abb1",
   "scripts/ingest/carnival.mjs": "00295dc7f8b7cd142a33f7c1b43dc59ef3d1ef252af8ffb2a5949151da545e67",
   "scripts/ingest/holland-america.mjs": "5626610639413881aad68611e3ed92a4405d79cda27891837c73810e130008c2",
