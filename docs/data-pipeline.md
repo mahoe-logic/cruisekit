@@ -288,6 +288,12 @@ deploy rebuilds the web app and data bundles from the current approved seed
 records without committing generated files, so expired sailings age out of the
 live `/data/bundles/` output automatically.
 
+The weekly ingest job is default deny. It runs a provider's importer and staging
+review only when `data/weekly-ingest-allowlist.json` names that provider with an
+approval `source`, and never when `data/fare-verification-policy.json` marks it
+`blocked`. Every other provider is listed as held in the report and not
+contacted. Being on this list does not approve fares for the verification ledger.
+
 The weekly ingest job also runs the provider staging-review tools and then runs
 the production freshness gate. Public sailing fare checks are expected to be no
 more than 7 days old. If the public bundle is stale, the weekly job creates or
@@ -332,7 +338,7 @@ website + mobile app
 
 ### Weekly
 
-- Run every provider importer in report-only mode.
+- Run every approved provider importer in report-only mode; held providers are skipped.
 - Run staging-review reports for providers that support review summaries.
 - Run full direct-link and affiliate-link audit.
 - Block the weekly freshness gate when public `lastVerified` dates are older than 7 days.

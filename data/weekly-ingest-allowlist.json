@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "approved": [
+    {
+      "provider": "carnival",
+      "scope": "One manual weekly-ingest run, triggered by Theo after merge.",
+      "source": "https://github.com/kaliartistry/ops-board/issues/205#issuecomment-8157454457",
+      "recordedAt": "2026-12-28"
+    }
+  ]
+}
