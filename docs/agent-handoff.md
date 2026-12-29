@@ -1,5 +1,17 @@
 # CruiseKit Shared Agent Handoff — Web and Backend
 
+## 2026-12-29 — price-fact freshness split from code CI (ops-board #165), not merged
+
+Draft PR on branch `claude/admiring-dirac-sc1ao4` from main `be1e9d3c`, a
+refresh of draft PR #97. PR Checks now runs `checks` (code) and
+`Price-fact freshness` as independent jobs, next to the existing
+`Firestore rules and Functions` job. The freshness job runs
+`pnpm --filter web test:price-freshness` and still fails when any material
+fact is past `recheckBy`. Calculator and Wi-Fi tests run on a clock set to the
+earliest `recheckBy` in `PRICE_FACTS`, so expiry no longer fails code tests.
+Runtime behavior and price facts are unchanged. This replaces the 2026-09-10
+note below that `pnpm --filter web test` fails when facts are overdue.
+
 ## 2026-12-23 — group access rules tightened in draft (ops-board #163)
 
 `findGroupByInvite` now writes a 10-minute join pass to `groupJoinPasses/{uid}`
