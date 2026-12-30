@@ -7,6 +7,14 @@ after it matches an invite code, and the group rules use that pass.
 **Deploy order matters: functions first, then rules.** Rollout notes are on the
 ops-board issue. Not merged or deployed; merge and each deploy need Kali's go.
 
+## 2026-12-30 — Virgin legacy gratuity fact rechecked, stacked on #103 (ops-board #139)
+
+Branch `claude/admiring-dirac-9wzcb0`. Not merged or deployed. The amount stays
+$0 additional. It now applies only to bookings made on or before Oct 6, 2025 and
+not modified since, and the calculators and Virgin article say so. Source is the
+US Ticket Contract, read by Codex on Dec 30; Claude could not open it.
+`recheckBy` is `2027-03-30` (90 days, like the other Virgin gratuity facts).
+
 ## 2026-12-30 — Dec 22 price-fact batch in a draft PR stacked on #94 (ops-board #139)
 
 Branch `claude/admiring-dirac-wl4sx7`. Not merged or deployed. 17 of the 19

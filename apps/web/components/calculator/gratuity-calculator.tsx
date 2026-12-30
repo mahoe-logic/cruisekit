@@ -23,7 +23,7 @@ const OPTIONS: Option[] = [
   { id: "msc-suite", line: "MSC — Caribbean/Alaska Yacht Club", fact: PRICE_FACTS.mscSuiteCaribbean },
   { id: "disney-standard", line: "Disney — standard stateroom", fact: PRICE_FACTS.disneyStandardGratuity },
   { id: "disney-concierge", line: "Disney — Concierge or suite", fact: PRICE_FACTS.disneyConciergeGratuity },
-  { id: "virgin-legacy", line: "Virgin Voyages — booked before Oct. 7, 2025", fact: PRICE_FACTS.virginLegacyIncluded },
+  { id: "virgin-legacy", line: "Virgin Voyages — booked before Oct. 7, 2025, unchanged since", fact: PRICE_FACTS.virginLegacyIncluded },
   { id: "virgin-prepaid", line: "Virgin Voyages — current booking, prepaid", fact: PRICE_FACTS.virginCurrentPrepaid },
   { id: "virgin-onboard", line: "Virgin Voyages — current booking, charged onboard", fact: PRICE_FACTS.virginCurrentOnboard },
 ];

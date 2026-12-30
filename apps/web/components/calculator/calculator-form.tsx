@@ -1183,7 +1183,7 @@ export default function CalculatorForm({
                         Which gratuity rule applies to your booking?
                       </p>
                       <p className="mt-1 text-xs leading-relaxed text-gray-500">
-                        Virgin changed from included tips to a daily gratuity on October 7, 2025. The rate does not depend on cabin type.
+                        Virgin changed from included tips to a daily gratuity on October 7, 2025. If you changed an earlier booking on or after that date, choose a current rate. The rate does not depend on cabin type.
                       </p>
                       <Select
                         value={virginGratuityCohort}
@@ -1231,7 +1231,7 @@ export default function CalculatorForm({
                       />
                       {virginGratuityCohort === "legacy-included" && (
                         <p className="mt-2 text-xs leading-5 text-gray-500">
-                          Your legacy selection remains $0. The two-price comparison above applies only to bookings made on or after October 7, 2025.
+                          Your legacy selection remains $0. The two-price comparison above applies only to bookings made or changed on or after October 7, 2025.
                         </p>
                       )}
                     </CardContent>
