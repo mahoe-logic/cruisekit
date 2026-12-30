@@ -535,7 +535,7 @@ export default function DrinkPackageCalculator() {
           : "Enter your actual package price",
         detail: minorPackagePriceMissing
           ? `${selectedPackage.cruise_line} does not publish a stable ${selectedPackage.minor_package_name} price. Add the daily price from your booking portal to include younger guests accurately.`
-          : `${selectedPackage.cruise_line} pricing for ${selectedPackage.package_name} is not stable enough to hardcode. Add the price from your booking portal to calculate a useful estimate.`,
+          : `See today's ${selectedPackage.package_name} price with ${selectedPackage.cruise_line}, then enter it here to calculate a useful estimate.`,
         warnings,
       };
     }

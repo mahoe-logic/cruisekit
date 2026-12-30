@@ -14,6 +14,7 @@ import {
 import { CRUISE_LINE_COSTS } from "./cruise-costs";
 import { BLOG_POSTS, getBlogPostBySlug } from "./blog-posts";
 import { usd } from "./price-facts";
+import { drinkPackageData } from "./drink-package-calculator";
 
 describe("material price fact governance", () => {
   it("has unique record IDs and source links", () => {
@@ -58,6 +59,29 @@ describe("material price fact governance", () => {
     expect(
       getDrinkPackagePurchasePricePair("carnival", "CHEERS! Beverage Program"),
     ).toBe(PURCHASE_PRICE_PAIRS.carnivalCheers);
+  });
+
+  it("keeps the disputed Princess service charge out of every total", () => {
+    const drinksOnly = CRUISE_LINE_COSTS.princess.drinkPackages.tiers.filter((t) => t.name.endsWith("(drinks only)"));
+    expect(drinksOnly.map((t) => [t.pricePerDay, t.priceEntryRequired])).toEqual([[64.99, true], [84.99, true]]);
+    expect(drinksOnly.every((t) => t.sourceUrl && !t.description.includes("%"))).toBe(true);
+    const packages = drinkPackageData.packages.filter((p) => p.cruise_line === "Princess Cruises" && p.package_name.endsWith("Beverage Package"));
+    expect(packages.map((p) => [p.default_price, p.package_service_charge_rate])).toEqual([[null, null], [null, null]]);
+  });
+
+  it("states both Have It All prices and loads neither by default", () => {
+    expect(PRICE_FACTS.hollandAmericaHaveItAll.amount).toBe(65);
+    expect(PRICE_FACTS.hollandAmericaHaveItAllBeforeSummer2027.amount).toBe(60);
+    expect(drinkPackageData.packages.find((p) => p.package_name === "Have It All")?.default_price).toBeNull();
+  });
+
+  it("never quotes the conditional Norwegian under-21 soda price as universal", () => {
+    expect(PRICE_FACTS.nclFreeAtSeaMinor.seeOfficialPrice).toBe(true);
+    for (const file of ["blog-posts.ts", "guides.ts", "cruise-costs.ts"]) {
+      const text = readFileSync(resolve(__dirname, file), "utf8");
+      expect(text).not.toContain("nclFreeAtSeaMinor");
+      expect(text).not.toContain("$12.50");
+    }
   });
 
   it("registers all three Carnival Wi-Fi timing pairs as official facts", () => {

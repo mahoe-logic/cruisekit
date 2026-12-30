@@ -267,15 +267,21 @@ export default function MethodologyPage() {
                     <div>
                       <h3 className="text-sm font-semibold text-navy">{fact.label}</h3>
                       <p className="mt-1 font-price text-lg font-bold text-teal-dark">
-                        {fact.currency === "USD" ? "$" : "€"}{fact.amount.toFixed(fact.amount % 1 ? 2 : 0)}
-                        <span className="ml-1 text-xs font-normal text-gray-500">/{fact.unit.replace("-", " ")}</span>
+                        {fact.seeOfficialPrice ? (
+                          <a className="underline underline-offset-2" href={fact.sourceUrl} rel="noopener noreferrer" target="_blank">See today&apos;s price</a>
+                        ) : (
+                          <>
+                            {fact.currency === "USD" ? "$" : "€"}{fact.amount.toFixed(fact.amount % 1 ? 2 : 0)}
+                            <span className="ml-1 text-xs font-normal text-gray-500">/{fact.unit.replace("-", " ")}</span>
+                          </>
+                        )}
                       </p>
                     </div>
                     <span className={fact.status === "official" ? "rounded-full bg-teal/10 px-2.5 py-1 text-xs font-semibold text-teal-dark" : "rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800"}>
                       {fact.status}
                     </span>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-gray-600">{fact.conditions}</p>
+                  {!fact.seeOfficialPrice && <p className="mt-2 text-xs leading-relaxed text-gray-600">{fact.conditions}</p>}
                   {fact.calculation && <p className="mt-1 text-xs text-gray-500">Derived: {fact.calculation}</p>}
                   <p className="mt-2 text-[11px] text-gray-500">
                     Retrieved {fact.retrievedAt}{fact.effectiveOn ? ` · Effective ${fact.effectiveOn}` : ""} · Recheck by {fact.recheckBy}

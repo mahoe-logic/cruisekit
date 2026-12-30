@@ -7,6 +7,27 @@ after it matches an invite code, and the group rules use that pass.
 **Deploy order matters: functions first, then rules.** Rollout notes are on the
 ops-board issue. Not merged or deployed; merge and each deploy need Kali's go.
 
+## 2026-12-30 — draft PR #94: 24 of 27 overdue price facts settled (ops-board #139)
+
+Branch `claude/admiring-dirac-xfhdqr`, merged up to main `be1e9d3c`. Not merged
+or deployed; merge needs Theo's review and Kali's go.
+
+- **21 facts, dates only:** Codex read the official pages on Dec 20, 2026
+  (`retrievedAt 2026-12-20`, `recheckBy 2027-03-20`).
+- **3 facts, Theo's Dec 30 reading** (`recheckBy 2027-03-30`): Royal Caribbean
+  suite gratuity covers any suite, including Junior Suites; Carnival Bottomless
+  Bubbles starts at $11.99 adult / $6.99 child plus 20%; Holland America Have It
+  All is $65 in general and $60 before Summer 2027 (a second fact record). No
+  calendar cutoff is published, so neither amount is loaded as a default.
+- **3 facts held, dates not moved, still overdue:** Princess Plus and Premier
+  beverage-only (18% vs 20% service charge) and Norwegian soda for under-21s
+  (depends on guest position). The site shows the Princess base price or the
+  official link and asks for today's price. `seeOfficialPrice` on a fact hides
+  its amount in the methodology register.
+
+Claude's cloud run cannot reach any cruise-line site, so it read none of these
+pages itself. The 19 facts due 2026-12-22 are in a separate PR stacked on this one.
+
 ## 2026-12-20 — Carnival gratuity facts rechecked on PR #92; CI still blocked
 
 On branch `claude/admiring-dirac-eimdil`, the two Carnival gratuity facts were
