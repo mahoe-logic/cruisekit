@@ -8,9 +8,9 @@ describe("cruise Wi-Fi cost guidance", () => {
 
     expect(html).toContain('id="wifi"');
     expect(html).toContain("Cruise WiFi cost calculator");
-    expect(html).toContain("$20.40");
-    expect(html).toContain("$22.00");
-    expect(html).toContain("$11.20 per plan on a 7-night cruise");
+    expect(html).toContain("$22.99");
+    expect(html).toContain("$26.99");
+    expect(html).toContain("$28.00 per plan on a 7-night cruise");
     expect(html).toContain("port-heavy itinerary");
     expect(html).toContain("Royal Caribbean and Celebrity prices vary by sailing");
     expect(html).not.toContain("/cruise-wifi-calculator");

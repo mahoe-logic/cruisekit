@@ -1,4 +1,4 @@
-import { PRICE_FACTS, usd, usdRounded } from "./price-facts";
+import { NCL_FREE_AT_SEA_ADULT_CHARGE, PRICE_FACTS, usd, usdRounded } from "./price-facts";
 /* ------------------------------------------------------------------ */
 /*  Blog Post Data — SEO-Rich Cruise Articles for CruiseKit           */
 /* ------------------------------------------------------------------ */
@@ -165,7 +165,7 @@ const rciVsCarnivalPost: BlogPost = {
     {
       heading: "WiFi, Dining, and Excursions: Side by Side",
       paragraphs: [
-        `Carnival's WiFi starts at ${usd(PRICE_FACTS.carnivalWifiSocialAdvance.amount)} per day for the Social plan and ${usd(PRICE_FACTS.carnivalWifiValueAdvance.amount)} for the Value plan when bought before sailing (${usd(PRICE_FACTS.carnivalWifiSocialOnboard.amount)} and ${usd(PRICE_FACTS.carnivalWifiValueOnboard.amount)} onboard). Royal Caribbean prices VOOM dynamically by ship and sailing, so compare in the Cruise Planner. Shore excursions are priced similarly on both lines at $75 to $150 per person per port for popular options \u2014 essentially a wash.`,
+        `Carnival's WiFi starts at ${usd(PRICE_FACTS.carnivalWifiSocialAdvance.amount)} per day for the Social plan and ${usd(PRICE_FACTS.carnivalWifiValueAdvance.amount)} for the Value plan when bought before sailing (from ${usd(PRICE_FACTS.carnivalWifiSocialOnboard.amount)} and ${usd(PRICE_FACTS.carnivalWifiValueOnboard.amount)} onboard). Royal Caribbean prices VOOM dynamically by ship and sailing, so compare in the Cruise Planner. Shore excursions are priced similarly on both lines at $75 to $150 per person per port for popular options \u2014 essentially a wash.`,
         "Specialty dining is where Royal Caribbean pulls ahead in value. RCI ships typically have 8 to 12 specialty restaurants versus Carnival's 3 to 5, and RCI's prices range from $25 to $65 per person while Carnival's newer ships charge $38 to $89 for comparable experiences. If you like dining variety, Royal Caribbean gives you more options at lower per-meal prices. If you are happy with the main dining room and buffet, this category does not matter.",
       ],
     },
@@ -471,14 +471,14 @@ const norwegianFreeAtSeaPost: BlogPost = {
       heading: "How the Perk System Works",
       paragraphs: [
         "The number of perks you get depends on your stateroom. Studio and inside cabins get one free perk. Ocean view cabins get two. Balcony gets three. Mini-suite and suite guests get all available perks. You choose from the list, so picking the right perks for your travel style matters more than the number you get.",
-        `Here is where most booking guides stop. They list the perks and say "great deal!" without mentioning that every single perk comes with its own mandatory gratuity charge that is NOT included in the advertised cruise fare. The open bar alone adds ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount)} per adult per day on top of the ${usd(PRICE_FACTS.nclStandardGratuity.amount)} daily service charge, and it is buried in the fine print of each perk's terms and conditions.`,
+        `Here is where most booking guides stop. They list the perks and say "great deal!" without mentioning that every single perk comes with its own mandatory gratuity charge that is NOT included in the advertised cruise fare. The open bar alone adds ${NCL_FREE_AT_SEA_ADULT_CHARGE}, on top of the ${usd(PRICE_FACTS.nclStandardGratuity.amount)} daily service charge, and it is buried in the fine print of each perk's terms and conditions.`,
       ],
     },
     {
       heading: "Perk 1: The Open Bar (With a $140 Catch)",
       paragraphs: [
         "The most popular Free at Sea perk is the Open Bar, covering unlimited alcoholic and non-alcoholic beverages priced up to $15. Most cocktails and beers fall under this threshold, but premium spirits, top-shelf cocktails at certain venues, and wines by the glass over $15 are excluded. You will have to pay the difference or choose something cheaper.",
-        `The bigger catch: there is a mandatory ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount)} per person per day gratuity on the open bar perk for every guest aged 21 and over, charged at the pre-cruise rate (the onboard rate varies). For a 7-night cruise, that is ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount * 7)} per person or ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount * 14)} for a couple. This gratuity is charged whether you use the bar that day or not. Spend a full day in port eating tacos and drinking local beer? You still owe ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount)} for the open bar you did not touch. Guests under 21 get a soda package whose price depends on their place in the booking: see today's price at ncl.com. Factor this into your cost comparison with Carnival and Royal Caribbean, where drink package gratuities are percentage-based rather than flat-rate.`,
+        `The bigger catch: there is a mandatory gratuity on the open bar perk for every guest aged 21 and over. The published charge is ${NCL_FREE_AT_SEA_ADULT_CHARGE}; see the charge for your sailing at ncl.com. It applies whether you use the bar or not. Guests under 21 get a soda package whose price depends on their place in the booking: see today's price at ncl.com. Factor this into your cost comparison with Carnival and Royal Caribbean, where drink package gratuities are percentage-based rather than flat-rate.`,
       ],
     },
     {
@@ -736,7 +736,7 @@ const carnivalCruiseCostPost: BlogPost = {
   slug: "carnival-cruise-cost",
   title: "How Much Does a Carnival Cruise Really Cost?",
   excerpt:
-    `Historical USD planning reference: Carnival's base fares start under $300, but $17/day gratuities, an ${usd(PRICE_FACTS.carnivalCheersAdvanceAllIn.amount)}/day CHEERS! package, and WiFi from $20.40/day add up fast. We break down every dollar.`,
+    `Historical USD planning reference: Carnival's base fares start under $300, but $17/day gratuities, an ${usd(PRICE_FACTS.carnivalCheersAdvanceAllIn.amount)}/day CHEERS! package, and WiFi from ${usd(PRICE_FACTS.carnivalWifiSocialAdvance.amount)}/day add up fast. We break down every dollar.`,
   category: "tips",
   author: "CruiseKit",
   publishedDate: "2026-03-28",
@@ -755,7 +755,7 @@ const carnivalCruiseCostPost: BlogPost = {
       heading: "The Budget King Has a Secret",
       paragraphs: [
         "Carnival Cruise Line has earned its reputation as the most affordable major cruise line. A 7-night Western Caribbean sailing on Carnival Celebration starts at $374 per person for an interior cabin, and older ships like Carnival Liberty drop as low as $249. Those fares include your stateroom, three daily meals in the main dining room and Lido buffet, Guy's Burgers, BlueIguana Cantina, comedy shows, pools, waterslides, and Camp Ocean for kids. For under $300, that is genuinely hard to beat.",
-        `But the budget king has a secret: Carnival's add-on prices are not proportionally cheaper than its base fare. The CHEERS! drink package costs ${usd(PRICE_FACTS.carnivalCheersAdvanceAllIn.amount)} per day all-in. Gratuities run $17 per person per day. WiFi starts at $20.40 per day. By the time you add the extras that most vacationers consider essential, a $374 Carnival cruise costs $2,200 to $2,800 for two adults. Still affordable compared to competitors, but 500% more than the number in the advertisement.`,
+        `But the budget king has a secret: Carnival's add-on prices are not proportionally cheaper than its base fare. The CHEERS! drink package costs ${usd(PRICE_FACTS.carnivalCheersAdvanceAllIn.amount)} per day all-in. Gratuities run $17 per person per day. WiFi starts at ${usd(PRICE_FACTS.carnivalWifiSocialAdvance.amount)} per day. By the time you add the extras that most vacationers consider essential, a $374 Carnival cruise costs $2,200 to $2,800 for two adults. Still affordable compared to competitors, but 500% more than the number in the advertisement.`,
       ],
     },
     {
@@ -776,7 +776,7 @@ const carnivalCruiseCostPost: BlogPost = {
     {
       heading: "WiFi, Specialty Dining, and Excursions",
       paragraphs: [
-        "Carnival offers three WiFi tiers. Social WiFi at $20.40 per day covers social media platforms only. Value WiFi at $23.80 per day adds email and basic web browsing. Premium WiFi at $25.50 per day provides full streaming and browsing capability. For seven days, WiFi costs $143 to $179 per device.",
+        `Carnival offers three WiFi tiers, with these starting prices before sailing. Social WiFi from ${usd(PRICE_FACTS.carnivalWifiSocialAdvance.amount)} per day covers social media platforms only. Value WiFi from ${usd(PRICE_FACTS.carnivalWifiValueAdvance.amount)} per day adds email and basic web browsing. Premium WiFi from ${usd(PRICE_FACTS.carnivalWifiPremiumAdvance.amount)} per day provides full streaming and browsing capability. For seven days, WiFi starts at ${usdRounded(PRICE_FACTS.carnivalWifiSocialAdvance.amount * 7)} to ${usdRounded(PRICE_FACTS.carnivalWifiPremiumAdvance.amount * 7)} per device.`,
         "Specialty dining on Carnival ships is moderately priced compared to competitors. Fahrenheit 555 steakhouse costs $48 per person, Bonsai Teppanyaki runs $48, Cucina del Capitano is $24, and Ji Ji Asian Kitchen is $24. The average specialty meal costs $38 per person. Two specialty dinners for a couple adds about $152 to the bill. Shore excursions through Carnival average $90 per person per port. Three port stops for two people totals $540. Photography packages range from $100 to $300 for the cruise.",
       ],
     },
@@ -798,7 +798,7 @@ const norwegianCruiseCostPost: BlogPost = {
   slug: "norwegian-cruise-cost",
   title: "How Much Does a Norwegian Cruise Really Cost?",
   excerpt:
-    `Historical USD planning reference: Norwegian markets "Free at Sea" perks, but ${usd(PRICE_FACTS.nclStandardGratuity.amount)}/day service charges plus a mandatory ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount)}/day open-bar gratuity mean "free" is anything but. Here is the true cost breakdown.`,
+    `Historical USD planning reference: Norwegian markets "Free at Sea" perks, but ${usd(PRICE_FACTS.nclStandardGratuity.amount)}/day service charges plus a mandatory open-bar gratuity mean "free" is anything but. Here is the true cost breakdown.`,
   category: "tips",
   author: "CruiseKit",
   publishedDate: "2026-03-27",
@@ -824,13 +824,13 @@ const norwegianCruiseCostPost: BlogPost = {
       heading: "Standard Gratuities: $20/Day, the Industry's Highest",
       paragraphs: [
         "Norwegian charges $20 per person per day for standard staterooms and $25 per person per day for suites. These are the highest mandatory daily gratuities of any major cruise line. For two adults on a 7-night cruise, that is $280 in standard cabins or $350 in suites. Then add the 20% service charge on any bar purchases, spa treatments, and specialty dining beyond the Free at Sea allocation.",
-        `But the gratuity story does not stop there. The Free at Sea Open Bar perk carries its own separate mandatory gratuity of ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount)} per person per day for guests 21 and over, at the pre-cruise rate. This is charged whether you use the bar that day or not. For a 7-night cruise, that is an additional ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount * 7)} per person or ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount * 14)} for a couple. Combined with the standard ${usd(PRICE_FACTS.nclStandardGratuity.amount)}-per-day service charge, Norwegian's total daily gratuity burden reaches ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount + PRICE_FACTS.nclStandardGratuity.amount)} per person per day if you have the open bar perk. That is ${usd((PRICE_FACTS.nclFreeAtSeaAdult.amount + PRICE_FACTS.nclStandardGratuity.amount) * 14)} for two adults over seven nights in gratuities alone.`,
+        `But the gratuity story does not stop there. The Free at Sea Open Bar perk carries its own separate mandatory gratuity for guests 21 and over. The published charge is ${NCL_FREE_AT_SEA_ADULT_CHARGE}, and it applies whether you use the bar or not. The standard ${usd(PRICE_FACTS.nclStandardGratuity.amount)}-per-day service charge is separate: that alone is ${usd(PRICE_FACTS.nclStandardGratuity.amount * 14)} for two adults over seven nights. See the open-bar charge for your sailing at ncl.com and add it on top.`,
       ],
     },
     {
       heading: "The Open Bar Perk: Included but Limited",
       paragraphs: [
-        `The Free at Sea Open Bar covers alcoholic and non-alcoholic drinks priced up to $15. Most well cocktails, domestic beers, house wines, and sodas fall under this threshold. Premium spirits, top-shelf cocktails, and wines by the glass over $15 require you to pay the difference. The bar perk is available to all adults in the stateroom, and each guest aged 21 and over generates the ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount)}-per-day gratuity charge.`,
+        `The Free at Sea Open Bar covers alcoholic and non-alcoholic drinks priced up to $15. Most well cocktails, domestic beers, house wines, and sodas fall under this threshold. Premium spirits, top-shelf cocktails, and wines by the glass over $15 require you to pay the difference. The bar perk is available to all adults in the stateroom, and each guest aged 21 and over generates the open-bar gratuity charge.`,
         "As of March 1, 2026, the Free at Sea drink package no longer works at Norwegian's private island, Great Stirrup Cay. Drinks purchased on the island are charged at regular menu prices plus the 20% service charge. This is a significant change that affects the per-day value calculation for itineraries stopping at the island. If your sailing visits Great Stirrup Cay, subtract one day from your bar-perk value calculation.",
       ],
     },
@@ -1305,14 +1305,14 @@ const norwegianVsRoyalCaribbeanPost: BlogPost = {
       heading: "Gratuities: Norwegian Costs $119 More Per Couple Per Week",
       paragraphs: [
         "Royal Caribbean charges $16 to $18.50 per person per day depending on cabin category. Norwegian charges $20 per person per day for standard staterooms. For two adults in balcony cabins over seven nights, Royal Caribbean's gratuities total $245 while Norwegian's total $280. That is a $35 difference on standard gratuities alone.",
-        `But Norwegian's Free at Sea Open Bar adds a separate ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount)}-per-person-per-day gratuity. For two adults over seven nights, that is an additional ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount * 14)}. Royal Caribbean's Deluxe Beverage Package gratuity is included in the dynamic package price (18% built into the quoted daily rate). Total gratuity burden: Royal Caribbean at ${usdRounded(PRICE_FACTS.royalCaribbeanStandardGratuity.amount * 14)} versus Norwegian at ${usdRounded((PRICE_FACTS.nclFreeAtSeaAdult.amount + PRICE_FACTS.nclStandardGratuity.amount) * 14)}. Norwegian costs ${usdRounded((PRICE_FACTS.nclFreeAtSeaAdult.amount + PRICE_FACTS.nclStandardGratuity.amount - PRICE_FACTS.royalCaribbeanStandardGratuity.amount) * 14)} more in gratuities when the open bar perk is active. Over a week for two people, that is ${usdRounded(PRICE_FACTS.nclFreeAtSeaAdult.amount * 14)} more than the standard gratuity gap suggests.`,
+        `But Norwegian's Free at Sea Open Bar adds a separate gratuity: ${NCL_FREE_AT_SEA_ADULT_CHARGE}. Royal Caribbean's Deluxe Beverage Package gratuity is included in the dynamic package price (18% built into the quoted daily rate). Daily service charges for two adults over seven nights: Royal Caribbean at ${usdRounded(PRICE_FACTS.royalCaribbeanStandardGratuity.amount * 14)} versus Norwegian at ${usdRounded(PRICE_FACTS.nclStandardGratuity.amount * 14)}. Add Norwegian's open-bar charge for your sailing, shown at ncl.com, when the perk is active.`,
       ],
     },
     {
       heading: "Drinks: Free at Sea Open Bar vs Deluxe Beverage Package",
       paragraphs: [
-        `Norwegian's Free at Sea Open Bar covers drinks up to $15 at no package cost beyond the ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount)}-per-day gratuity. Royal Caribbean's Deluxe Beverage Package costs approximately $78 per day including the 18% gratuity and covers drinks up to $14. For two adults over seven nights: Norwegian's bar cost is ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount * 14)} (gratuity only), while Royal Caribbean's is $1,092 (package price including gratuity).`,
-        "On drinks alone, Norwegian saves $787 per couple per week. This is Norwegian's single biggest value advantage. However, Norwegian's base fare is $200 to $400 higher, and the drink perk is only available to guests who selected it as one of their Free at Sea perks. Balcony guests who choose three perks (open bar, WiFi, specialty dining) get the most complete bundle.",
+        `Norwegian's Free at Sea Open Bar covers drinks up to $15 at no package cost beyond its gratuity: ${NCL_FREE_AT_SEA_ADULT_CHARGE}. Royal Caribbean's Deluxe Beverage Package costs approximately $78 per day including the 18% gratuity and covers drinks up to $14. For two adults over seven nights, Royal Caribbean's is $1,092 (package price including gratuity). See Norwegian's charge for your sailing at ncl.com to compare the two.`,
+        "Drinks are Norwegian's single biggest value advantage. However, Norwegian's base fare is $200 to $400 higher, and the drink perk is only available to guests who selected it as one of their Free at Sea perks. Balcony guests who choose three perks (open bar, WiFi, specialty dining) get the most complete bundle.",
       ],
     },
     {
@@ -1435,14 +1435,14 @@ const mscVsNorwegianPost: BlogPost = {
     {
       heading: "Gratuities and Service Charges",
       paragraphs: [
-        `MSC charges ${usd(PRICE_FACTS.mscStandardCaribbean.amount)} per person per day. Norwegian charges ${usd(PRICE_FACTS.nclStandardGratuity.amount)} per person per day plus ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount)} per day for the Free at Sea open bar perk. For two adults over seven nights: MSC's gratuities total ${usdRounded(PRICE_FACTS.mscStandardCaribbean.amount * 14)}, while Norwegian's total ${usdRounded((PRICE_FACTS.nclFreeAtSeaAdult.amount + PRICE_FACTS.nclStandardGratuity.amount) * 14)} with the bar perk active. Norwegian costs ${usdRounded((PRICE_FACTS.nclFreeAtSeaAdult.amount + PRICE_FACTS.nclStandardGratuity.amount - PRICE_FACTS.mscStandardCaribbean.amount) * 14)} more in gratuities alone, which erases most of the base-fare difference.`,
-        `For a qualifying two-adult seven-night Free at Sea booking, the dated adult beverage charge is ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount * 14)} when separate from the fare. The 2–5-night rate and eligibility exceptions differ. Compare a current MSC package quote with the applicable NCL quote; a historical average cannot establish which costs less.`,
+        `MSC charges ${usd(PRICE_FACTS.mscStandardCaribbean.amount)} per person per day. Norwegian charges ${usd(PRICE_FACTS.nclStandardGratuity.amount)} per person per day, plus a separate Free at Sea open bar gratuity. For two adults over seven nights: MSC's gratuities total ${usdRounded(PRICE_FACTS.mscStandardCaribbean.amount * 14)}, while Norwegian's total ${usdRounded(PRICE_FACTS.nclStandardGratuity.amount * 14)} before the open bar charge.`,
+        `For a qualifying Free at Sea booking, the published adult beverage charge is ${NCL_FREE_AT_SEA_ADULT_CHARGE} when separate from the fare. Eligibility exceptions apply. Compare a current MSC package quote with the applicable NCL quote; a historical average cannot establish which costs less.`,
       ],
     },
     {
       heading: "Drinks, WiFi, and Dining Compared",
       paragraphs: [
-        `Norwegian's Free at Sea Open Bar covers drinks up to $15 for the gratuity cost of ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount)} per day. MSC's Premium Extra package at $85 per day bundles drinks, WiFi, specialty dining, and priority boarding. For drink-only comparison: Norwegian's perk costs ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount * 14)} per couple per week (gratuity). MSC's standalone drink package costs $700 to $980 per couple per week. Norwegian wins on bar value by $300 to $580.`,
+        `Norwegian's Free at Sea Open Bar covers drinks up to $15 for its gratuity: ${NCL_FREE_AT_SEA_ADULT_CHARGE}. MSC's Premium Extra package at $85 per day bundles drinks, WiFi, specialty dining, and priority boarding. MSC's standalone drink package costs $700 to $980 per couple per week. See Norwegian's charge for your sailing at ncl.com to compare.`,
         "WiFi: Norwegian includes 150 minutes (21 minutes per day) while MSC's base fare includes nothing. MSC's WiFi costs $15 to $25 per day. Norwegian's perk is barely functional for modern connectivity needs. Both require upgrades for real internet use, at comparable prices. Specialty dining: Norwegian includes 3 meals with the Free at Sea dining perk. MSC charges $30 to $60 per specialty meal. Edge to Norwegian by $90 to $180.",
       ],
     },
@@ -1630,7 +1630,7 @@ const disneyVsCarnivalFamiliesPost: BlogPost = {
       heading: "Dining, Drinks, and Extras for Families",
       paragraphs: [
         "Disney's rotational dining is a genuine differentiator. Arendelle (Frozen-themed with live performances), Worlds of Marvel (interactive menu changes), and 1923 (classic Disney animation) are included in the fare and would cost $50 to $100 per person as specialty experiences on Carnival. For a family of four over seven nights, the included dining value is $600 to $1,200 versus Carnival's buffet-and-main-dining baseline.",
-        `Where Carnival fights back: the CHEERS! drink package gives parents unlimited cocktails for ${usd(PRICE_FACTS.carnivalCheersAdvanceAllIn.amount)} per day each (${usdRounded(PRICE_FACTS.carnivalCheersAdvanceAllIn.amount * 14)} for two over seven nights). Disney has no drink package, so parents paying $13 per cocktail will spend $430 to $650 for the same consumption level. Carnival's drink package saves drinking parents $275 to $500 over Disney's per-drink model. Carnival also offers significantly cheaper WiFi ($20.40/day vs Disney's $16 to $49/day) and cheaper shore excursions.`,
+        `Where Carnival fights back: the CHEERS! drink package gives parents unlimited cocktails for ${usd(PRICE_FACTS.carnivalCheersAdvanceAllIn.amount)} per day each (${usdRounded(PRICE_FACTS.carnivalCheersAdvanceAllIn.amount * 14)} for two over seven nights). Disney has no drink package, so parents paying $13 per cocktail will spend $430 to $650 for the same consumption level. Carnival's drink package saves drinking parents $275 to $500 over Disney's per-drink model. Carnival also offers WiFi from ${usd(PRICE_FACTS.carnivalWifiSocialAdvance.amount)}/day (vs Disney's $16 to $49/day) and cheaper shore excursions.`,
       ],
     },
     {
@@ -1950,7 +1950,7 @@ const carnivalVsRoyalCaribbeanComparisonPost: BlogPost = {
       paragraphs: [
         "Base fares tell one story. Total cost tells another. Carnival's 7-night Caribbean sailings start at $249 to $499 per person for interior cabins depending on the ship and date. Royal Caribbean's non-Icon ships start at $499 to $899. Icon of the Seas starts at $1,294. On raw sticker price, Carnival wins every time — and it is not close.",
         "But the sticker price is misleading because the two lines charge different mandatory costs. Carnival's gratuities are $17 per person per day versus Royal Caribbean's $18.50. That is only a $1.50 daily difference — $21 total over seven nights for two people. Port fees are identical at $22 per person per day on Caribbean routes. Where the gap gets interesting is add-ons.",
-        `Carnival's CHEERS! drink package costs ${usd(PRICE_FACTS.carnivalCheersAdvanceAllIn.amount)} per day all-in with the 20% service charge. Royal Caribbean's Deluxe Beverage Package averages $78 per day plus 18% gratuity, landing at about $92 per day. On a budget sailing, RCI's drink package can actually be cheaper per day before the gratuity calculation. On a peak sailing, Carnival is cheaper. For WiFi, Carnival's Premium tier is $25.50 per day versus RCI's $22. Slight edge to Royal Caribbean. When you add everything up, a "fully loaded" Carnival trip for two runs $2,800 to $4,000, while the equivalent on Royal Caribbean runs $3,500 to $5,200. The gap is real but it is a 25 to 30 percent premium, not the 100 percent gap the base fares suggest.`,
+        `Carnival's CHEERS! drink package costs ${usd(PRICE_FACTS.carnivalCheersAdvanceAllIn.amount)} per day all-in with the 20% service charge. Royal Caribbean's Deluxe Beverage Package averages $78 per day plus 18% gratuity, landing at about $92 per day. On a budget sailing, RCI's drink package can actually be cheaper per day before the gratuity calculation. On a peak sailing, Carnival is cheaper. For WiFi, Carnival's Premium tier starts at ${usd(PRICE_FACTS.carnivalWifiPremiumAdvance.amount)} per day versus RCI's $22. Slight edge to Royal Caribbean. When you add everything up, a "fully loaded" Carnival trip for two runs $2,800 to $4,000, while the equivalent on Royal Caribbean runs $3,500 to $5,200. The gap is real but it is a 25 to 30 percent premium, not the 100 percent gap the base fares suggest.`,
       ],
     },
     {

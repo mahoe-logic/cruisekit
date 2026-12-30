@@ -1338,7 +1338,7 @@ export default function CalculatorForm({
                                 {primaryLineId === "celebrity"
                                   ? "Celebrity prices vary by ship, itinerary, and sailing length; CruiseKit will not invent a fixed rate."
                                   : primaryLineId === "princess" ? "Enter today's all-in price from Princess to add this package to your total."
-                                  : primaryLineId === "norwegian" ? "Legacy rate unavailable: current official terms no longer verify it. Use your booking confirmation." : "The stored rate is unavailable or varies by sailing; use your current booking quote."}
+                                  : primaryLineId === "norwegian" ? "Use the daily amount on your Norwegian booking confirmation." : "The stored rate is unavailable or varies by sailing; use your current booking quote."}
                               </p>
                             </div>
                           )}

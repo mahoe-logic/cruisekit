@@ -49,11 +49,11 @@ function WifiTierPrice({
         </p>
         <p>
           <span className="font-price font-bold text-navy">
-            {formatMoney(pair.onboard.amount)}
+            From {formatMoney(pair.onboard.amount)}
           </span>{" "}
           onboard · {formatMoney(pair.onboard.amount * 7)} for one 7-night plan
         </p>
-        <p>Source checked {pair.prePurchase.retrievedAt}; advance prices start at the listed rate. Confirm your sailing quote.</p>
+        <p>Source checked {pair.prePurchase.retrievedAt}; prices start at the listed rate. Confirm your sailing quote.</p>
         <p className="mt-1 font-semibold text-teal-dark">
           Published purchase-time difference: {formatMoney((pair.onboard.amount - pair.prePurchase.amount) * 7)} per plan on a 7-night cruise.
         </p>
