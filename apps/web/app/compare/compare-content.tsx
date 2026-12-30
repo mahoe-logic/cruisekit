@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import CruiseLineLogo from "@/components/shared/cruise-line-logo";
 import { packagePriceNeedsQuote } from "@cruise/shared/utils";
+import { NCL_FREE_AT_SEA_ADULT_CHARGE } from "@/lib/data/price-facts";
 import { CRUISE_LINE_COSTS } from "@/lib/data/cruise-costs";
 
 /* ------------------------------------------------------------------ */
@@ -51,6 +52,7 @@ function getDrinkPrice(id: string): number | string {
   if (tiers.length === 0) return -1; // N/A (Disney)
   // Get the primary/cheapest alcoholic package
   const tier = tiers[0];
+  if (id === "norwegian") return NCL_FREE_AT_SEA_ADULT_CHARGE;
   if (packagePriceNeedsQuote(tier)) return "Quote required";
   if (tier.billingUnit === "purchase") return `From $${tier.pricePerPurchase?.toFixed(2)}/purchase`;
   if (tier.shortCruisePricePerDay) return `$${tier.pricePerDay.toFixed(2)}/day (6+ nights); $${tier.shortCruisePricePerDay.toFixed(2)} (2–5)`;

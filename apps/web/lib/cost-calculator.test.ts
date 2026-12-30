@@ -70,14 +70,15 @@ describe("true-cost calculator arithmetic", () => {
   it("keeps current NCL and legacy More at Sea selections distinct", () => {
     const costs = CRUISE_LINE_COSTS.norwegian;
     const current = calculateCosts(
-      { ...baseInputs, drinkPackage: "Free at Sea — current booking cohort" },
+      { ...baseInputs, drinkPackage: "Free at Sea — current booking cohort", drinkPackagePricePerPersonPerDay: 30 },
       costs,
     );
     const legacy = calculateCosts(
       { ...baseInputs, drinkPackage: "More at Sea — legacy eligible booking", drinkPackagePricePerPersonPerDay: 24.25 },
       costs,
     );
-    expect(current.drinkPackage).toBe(28.5 * 2 * 7);
+    expect(current.drinkPackage).toBe(30 * 2 * 7);
+    expect(() => calculateCosts({ ...baseInputs, drinkPackage: "Free at Sea — current booking cohort" }, costs)).toThrow(/unavailable/);
     expect(legacy.drinkPackage).toBe(24.25 * 2 * 7);
     expect(() => calculateCosts({ ...baseInputs, drinkPackage: "More at Sea — legacy eligible booking" }, costs)).toThrow(/unavailable/);
   });
@@ -164,8 +165,8 @@ describe("true-cost calculator arithmetic", () => {
       costs,
     );
 
-    expect(prePurchase.wifi).toBeCloseTo(25.5 * 7);
-    expect(onboard.wifi).toBeCloseTo(28 * 2 * 7);
+    expect(prePurchase.wifi).toBeCloseTo(27.99 * 7);
+    expect(onboard.wifi).toBeCloseTo(32.99 * 2 * 7);
   });
 
   it("requires traveler-entered package and Wi-Fi quotes for Celebrity", () => {

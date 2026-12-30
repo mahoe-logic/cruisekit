@@ -1,5 +1,5 @@
 import type { CruiseLineCosts } from "@cruise/shared/types";
-import { PRICE_FACTS, usd } from "./price-facts";
+import { NCL_FREE_AT_SEA_ADULT_CHARGE, PRICE_FACTS, usd } from "./price-facts";
 
 /**
  * Cruise line cost pricing database.
@@ -225,12 +225,11 @@ export const CRUISE_LINE_COSTS: Record<string, CruiseLineCosts> = {
           sourceUrl: PRICE_FACTS.nclFreeAtSeaAdult.sourceUrl,
           sourceCheckedAt: PRICE_FACTS.nclFreeAtSeaAdult.retrievedAt,
           recheckBy: PRICE_FACTS.nclFreeAtSeaAdult.recheckBy,
-          pricePerDay: PRICE_FACTS.nclFreeAtSeaAdult.amount,
-          shortCruisePricePerDay: PRICE_FACTS.nclFreeAtSeaShortAdult.amount,
-          shortCruiseMaxNights: 5,
+          pricePerDay: 0,
+          priceEntryRequired: true,
           minimumNights: 2,
           description:
-            "Qualifying adult 21+ pre-cruise rate: $32/day for 2–5 nights, $28.50/day for 6+ nights. Verify booking office, guest sequence and eligibility; local taxes may be extra.",
+            `Published charge for adults 21+: ${NCL_FREE_AT_SEA_ADULT_CHARGE}. Enter the daily amount on your booking to add it to your total. Local taxes may be extra.`,
           verificationStatus: "official",
         },
         {
@@ -265,7 +264,7 @@ export const CRUISE_LINE_COSTS: Record<string, CruiseLineCosts> = {
       ],
       includedFree: false,
       notes:
-        "Free at Sea is an optional paid selection, not a free drinks allowance: qualifying adults pay $32/day for 2–5 nights or $28.50/day for 6+ nights before sailing. Current terms do not reverify the legacy More at Sea rate; a booking quote is required.",
+        `Free at Sea is an optional paid selection, not a free drinks allowance: the published charge is ${NCL_FREE_AT_SEA_ADULT_CHARGE}. Current terms do not reverify the legacy More at Sea rate; a booking quote is required.`,
     },
     wifiPackages: {
       tiers: [
@@ -323,13 +322,13 @@ export const CRUISE_LINE_COSTS: Record<string, CruiseLineCosts> = {
         name: "Free at Sea",
         pricePerDay: 0,
         includes: [
-          "Open bar (mandatory $28.50/day gratuity per guest 21+, pre-cruise rate; see Norwegian for today's soda package price for guests under 21)",
+          "Open bar (mandatory gratuity for guests 21+; see Norwegian for today's soda package price for guests under 21)",
           "3 specialty dining meals",
           "150 WiFi minutes",
           "$50 shore excursion credit (guest 1)",
         ],
         description:
-          "Promotional bundle included with most bookings. The open-bar gratuity is mandatory at $28.50/day per guest 21+ when prepaid; the onboard rate varies.",
+          `Promotional bundle included with most bookings. The open-bar gratuity is mandatory for guests 21+: ${NCL_FREE_AT_SEA_ADULT_CHARGE}.`,
       },
       {
         name: "Free at Sea Plus",

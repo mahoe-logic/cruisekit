@@ -5,6 +5,7 @@ import {
   getDrinkPackagePurchasePricePair,
   getWifiPurchasePricePair,
   MATERIAL_PRICE_FACTS,
+  NCL_FREE_AT_SEA_ADULT_CHARGE,
   PRICE_FACTS,
   UNAVAILABLE_PRICE_FACTS,
   PURCHASE_PRICE_PAIRS,
@@ -47,8 +48,8 @@ describe("material price fact governance", () => {
   });
 
   it("still fails freshness for any active fact after its exact recheck boundary", () => {
-    expect(priceFactIsStale(PRICE_FACTS.nclFreeAtSeaAdult, "2026-12-22")).toBe(false);
-    expect(priceFactIsStale(PRICE_FACTS.nclFreeAtSeaAdult, "2026-12-23")).toBe(true);
+    expect(priceFactIsStale(PRICE_FACTS.nclFreeAtSeaAdult, "2027-01-28")).toBe(false);
+    expect(priceFactIsStale(PRICE_FACTS.nclFreeAtSeaAdult, "2027-01-29")).toBe(true);
   });
 
   it("keeps official pre-purchase and onboard facts paired without duplicating amounts in UI code", () => {
@@ -84,6 +85,13 @@ describe("material price fact governance", () => {
     }
   });
 
+  it("quotes the Norwegian adult charge without a daily unit", () => {
+    expect([PRICE_FACTS.nclFreeAtSeaAdult.unit, PRICE_FACTS.nclFreeAtSeaShortAdult.unit]).toEqual(["adult", "adult"]);
+    for (const file of ["blog-posts.ts", "guides.ts", "cruise-costs.ts"]) {
+      expect(readFileSync(resolve(__dirname, file), "utf8")).not.toMatch(/nclFreeAtSea(Short)?Adult\.amount|\$(28\.50|32)\/day/);
+    }
+  });
+
   it("registers all three Carnival Wi-Fi timing pairs as official facts", () => {
     expect(getWifiPurchasePricePair("carnival", "Social WiFi")).toBe(
       PURCHASE_PRICE_PAIRS.carnivalWifiSocial,
@@ -104,6 +112,9 @@ describe("prose does not reintroduce retired price figures", () => {
   // Prose must interpolate PRICE_FACTS (see usd/usdRounded) instead.
   const retired = [
     "$82.54",
+    "$20.40",
+    "$23.80",
+    "$25.50",
     "$68.78",
     "$21.80",
     "$152.60",
@@ -163,7 +174,8 @@ describe("published pricing article contracts", () => {
 
   it("does not reintroduce retired arithmetic or double-charge the CHEERS service fee", () => {
     const ncl = getBlogPostBySlug("msc-vs-norwegian")!.content.flatMap(section => section.paragraphs).join(" ");
-    expect(ncl).toContain(usd(PRICE_FACTS.nclFreeAtSeaAdult.amount * 14));
+    expect(ncl).toContain(NCL_FREE_AT_SEA_ADULT_CHARGE);
+    expect(ncl).not.toContain(usd(PRICE_FACTS.nclFreeAtSeaAdult.amount * 14));
     expect(ncl).not.toContain("$305");
     const comparison = getBlogPostBySlug("carnival-vs-royal-caribbean-comparison")!.content.flatMap(section => section.paragraphs).join(" ");
     expect(comparison).toContain(usd(PRICE_FACTS.carnivalCheersOnboardAllIn.amount));

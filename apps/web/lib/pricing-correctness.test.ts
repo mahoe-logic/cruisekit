@@ -23,13 +23,16 @@ describe("quote arithmetic", () => {
       expect(calculateCosts({ ...input, drinkPackageQuantity: 2 }, CRUISE_LINE_COSTS["virgin-voyages"]).drinkPackage).toBe(600);
     }
   });
-  it.each([[5, 320], [6, 342]])("uses current NCL %i-night price with its exact threshold", (duration, amount) => {
-    expect(calculateCosts({ ...quote, cruiseLineId: "norwegian", duration, drinkPackage: "Free at Sea — current booking cohort" }, CRUISE_LINE_COSTS.norwegian).drinkPackage).toBe(amount);
+  // Norwegian publishes $32 / $28.50 without a billing unit, so nothing is multiplied by nights until the traveler enters a daily amount.
+  it.each([5, 6])("asks for the NCL amount on a %i-night sailing instead of assuming a daily rate", duration => {
+    const input = { ...quote, cruiseLineId: "norwegian" as const, duration, drinkPackage: "Free at Sea — current booking cohort" };
+    expect(() => calculateCosts(input, CRUISE_LINE_COSTS.norwegian)).toThrow(/unavailable/);
+    expect(calculateCosts({ ...input, drinkPackagePricePerPersonPerDay: 30 }, CRUISE_LINE_COSTS.norwegian).drinkPackage).toBe(30 * 2 * duration);
   });
   it("does not price an expired package as free or current", () => {
     const tier = CRUISE_LINE_COSTS["virgin-voyages"].drinkPackages.tiers[0];
-    expect(packagePriceNeedsQuote(tier, "2026-12-22")).toBe(false);
-    expect(packagePriceNeedsQuote(tier, "2026-12-23")).toBe(true);
+    expect(packagePriceNeedsQuote(tier, "2027-01-19")).toBe(false);
+    expect(packagePriceNeedsQuote(tier, "2027-01-20")).toBe(true);
     const stale = { ...CRUISE_LINE_COSTS["virgin-voyages"], drinkPackages: { tiers: [{ ...tier, recheckBy: "2000-01-01" }], includedFree: false } };
     expect(() => calculateCosts({ ...quote, drinkPackage: tier.name }, stale)).toThrow(/unavailable/);
   });

@@ -1,4 +1,4 @@
-import { PRICE_FACTS, usd } from "./price-facts";
+import { NCL_FREE_AT_SEA_ADULT_CHARGE, PRICE_FACTS, usd } from "./price-facts";
 /* ------------------------------------------------------------------ */
 /*  Guide Data — First-Timer Cruise Guides for CruiseKit              */
 /* ------------------------------------------------------------------ */
@@ -144,7 +144,7 @@ const firstTimerGuide: Guide = {
         {
           question: "What drinks are included in the cruise fare?",
           answer:
-            `Every cruise line includes water, iced tea, lemonade, drip coffee, and hot tea at no charge. Some lines include more: Virgin Voyages includes sodas and specialty coffee for everyone; Norwegian includes open bar with their Free at Sea promotion (though every guest 21 and over pays a mandatory ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount)}/day gratuity on it at the pre-cruise rate). Most other lines charge for sodas ($3-4 each), specialty coffee ($5-7), and alcoholic drinks ($8-15). That's why drink packages exist \u2014 and whether they're worth it depends on how much you drink. See our drink package guide for the full breakdown.`,
+            `Every cruise line includes water, iced tea, lemonade, drip coffee, and hot tea at no charge. Some lines include more: Virgin Voyages includes sodas and specialty coffee for everyone; Norwegian includes open bar with their Free at Sea promotion (though every guest 21 and over pays a mandatory gratuity on it: ${NCL_FREE_AT_SEA_ADULT_CHARGE}). Most other lines charge for sodas ($3-4 each), specialty coffee ($5-7), and alcoholic drinks ($8-15). That's why drink packages exist \u2014 and whether they're worth it depends on how much you drink. See our drink package guide for the full breakdown.`,
           appliesTo: "All cruise lines",
         },
         {
@@ -409,7 +409,7 @@ const drinkPackageGuide: Guide = {
           question:
             "Does Norwegian include drinks for free?",
           answer:
-            `Effectively, yes. Norwegian's standard Free at Sea promotion includes open bar for all guests in the booking. However, there's a mandatory ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount)}/day per person gratuity (pre-cruise rate; the onboard rate varies) on the "free" drinks for every guest aged 21 and over that you cannot remove \u2014 so it's not truly free. On a 7-night cruise, that's ${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount * 7)} per person just in drink gratuity, and guests under 21 get a soda package whose price depends on their place in the booking: see today's price at ncl.com. The Free at Sea bar covers most standard cocktails, beer, wine, and spirits. You can upgrade to Free at Sea Plus, which adds unlimited streaming WiFi, Starbucks drinks, premium spirits, prepaid daily service charges, and open bar at Great Stirrup Cay where applicable; NCL quotes the upgrade per sailing, typically around $50/day.`,
+            `Effectively, yes. Norwegian's standard Free at Sea promotion includes open bar for all guests in the booking. However, there's a mandatory gratuity on the "free" drinks for every guest aged 21 and over that you cannot remove \u2014 so it's not truly free. The published charge is ${NCL_FREE_AT_SEA_ADULT_CHARGE}. Guests under 21 get a soda package whose price depends on their place in the booking: see today's price at ncl.com. The Free at Sea bar covers most standard cocktails, beer, wine, and spirits. You can upgrade to Free at Sea Plus, which adds unlimited streaming WiFi, Starbucks drinks, premium spirits, prepaid daily service charges, and open bar at Great Stirrup Cay where applicable; NCL quotes the upgrade per sailing, typically around $50/day.`,
           appliesTo: "Norwegian",
         },
         {
@@ -530,7 +530,7 @@ const tippingGuide: Guide = {
         {
           question: "Can I remove auto-gratuities from my cruise bill?",
           answer:
-            `Technically, yes — on most cruise lines you can visit Guest Services and request to have auto-gratuities reduced or removed. However, there are strong reasons not to: these gratuities are a significant portion of crew members' income, and the crew works incredibly hard (often 10-14 hour days, 7 days a week, for months at a time away from their families). Some cruise lines have made it increasingly difficult to remove them — requiring an in-person visit to Guest Services and sometimes a conversation about why. Norwegian's drink package gratuity (${usd(PRICE_FACTS.nclFreeAtSeaAdult.amount)}/day) cannot be removed at all. Princess and Celebrity include gratuities in their bundle pricing (Plus, Premier, All Included), making them non-removable when you purchase those packages. Our honest advice: budget for gratuities as a non-negotiable part of your cruise cost.`,
+            `Technically, yes — on most cruise lines you can visit Guest Services and request to have auto-gratuities reduced or removed. However, there are strong reasons not to: these gratuities are a significant portion of crew members' income, and the crew works incredibly hard (often 10-14 hour days, 7 days a week, for months at a time away from their families). Some cruise lines have made it increasingly difficult to remove them — requiring an in-person visit to Guest Services and sometimes a conversation about why. Norwegian's drink package gratuity (${NCL_FREE_AT_SEA_ADULT_CHARGE}) cannot be removed at all. Princess and Celebrity include gratuities in their bundle pricing (Plus, Premier, All Included), making them non-removable when you purchase those packages. Our honest advice: budget for gratuities as a non-negotiable part of your cruise cost.`,
           appliesTo: "All cruise lines",
         },
       ],

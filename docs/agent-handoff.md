@@ -7,6 +7,24 @@ after it matches an invite code, and the group rules use that pass.
 **Deploy order matters: functions first, then rules.** Rollout notes are on the
 ops-board issue. Not merged or deployed; merge and each deploy need Kali's go.
 
+## 2026-12-30 — Dec 22 price-fact batch in a draft PR stacked on #94 (ops-board #139)
+
+Branch `claude/admiring-dirac-wl4sx7`. Not merged or deployed. 17 of the 19
+facts due 2026-12-22 are refreshed on their 30-day cadence, from Codex's
+readings (Dec 20; Norwegian Dec 29):
+
+- **Carnival Wi-Fi, new starting prices** (before sailing / onboard): Social
+  $22.99 / $26.99, Value $25.99 / $29.99, Premium $27.99 / $32.99. Calculator,
+  Wi-Fi guide and articles all read them from `PRICE_FACTS`.
+- **Norwegian adult Free at Sea, $28.50 / $32:** the terms name no billing unit,
+  so the fact unit is `adult`, the calculator asks for the traveler's daily
+  amount, and articles no longer multiply it. Use `NCL_FREE_AT_SEA_ADULT_CHARGE`
+  in prose.
+- **Same amounts, new dates:** five Virgin Bar Tabs, two Princess bundles, two
+  MSC service charges.
+- **Held and still overdue:** the two Carnival CHEERS facts, until comparable
+  same-sailing advance and onboard prices exist.
+
 ## 2026-12-30 — draft PR #94: 24 of 27 overdue price facts settled (ops-board #139)
 
 Branch `claude/admiring-dirac-xfhdqr`, merged up to main `be1e9d3c`. Not merged
