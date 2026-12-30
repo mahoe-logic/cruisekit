@@ -799,13 +799,12 @@ export const PRICE_FACTS = {
     unit: "person-day",
     priceContext: "included",
     status: "official",
-    sourceTitle: "Virgin Voyages VoyageFair Choices announcement",
-    sourceUrl:
-      "https://www.virginvoyages.com/press/latest-releases/voyagefairchoices",
-    retrievedAt: "2026-09-04",
-    recheckBy: "2027-01-01",
+    sourceTitle: "Virgin Voyages US Ticket Contract, sections 2.2.1-2.2.2",
+    sourceUrl: "https://www.virginvoyages.com/ticket-contract",
+    retrievedAt: "2026-12-30",
+    recheckBy: "2027-03-30",
     conditions:
-      "Bookings made before October 7, 2025 under the prior fare structure; confirm the original booking confirmation.",
+      "No additional gratuity: it is already included in the fare for bookings made on or before October 6, 2025 and not modified since. Bookings made or modified on or after October 7, 2025 follow the current gratuity rates. Check the original booking confirmation.",
   },
 } as const satisfies Record<string, PriceFact>;
 
