@@ -8,8 +8,22 @@ run Theo triggers after merge; the other eight are held.
 `fare-verification-policy.json` is unchanged, so no fare is approved for the
 verification ledger.
 The weekly-ingest job is pinned to `ubuntu-24.04` (supersedes draft #85). The
-Monday cron stays parked (ops-board #82, #83). PR Checks stays red on overdue
-price facts, which this work does not touch. Not merged.
+Monday cron stays parked (ops-board #82, #83). The
+`Price-fact freshness` job stays red on overdue facts, which this work does not
+touch. Combined with the CI split below on `claude/ci-freshness-weekly-ingest-20261230`
+for ops-board #165. Not merged.
+
+## 2026-12-29 — price-fact freshness split from code CI (ops-board #165), not merged
+
+Draft PR on branch `claude/admiring-dirac-sc1ao4` from main `be1e9d3c`, a
+refresh of draft PR #97. PR Checks now runs `checks` (code) and
+`Price-fact freshness` as independent jobs, next to the existing
+`Firestore rules and Functions` job. The freshness job runs
+`pnpm --filter web test:price-freshness` and still fails when any material
+fact is past `recheckBy`. Calculator and Wi-Fi tests run on a clock set to the
+earliest `recheckBy` in `PRICE_FACTS`, so expiry no longer fails code tests.
+Runtime behavior and price facts are unchanged. This replaces the 2026-09-10
+note below that `pnpm --filter web test` fails when facts are overdue.
 
 ## 2026-12-23 — group access rules tightened in draft (ops-board #163)
 
