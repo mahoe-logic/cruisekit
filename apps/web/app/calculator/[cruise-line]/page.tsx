@@ -436,9 +436,9 @@ function buildFaqs(slug: string) {
       question: `How much does a drink package cost on ${displayName}?`,
       answer:
         costs.drinkPackages.tiers.length > 0
-          ? costs.drinkPackages.tiers.some((tier) => tier.priceEntryRequired)
+          ? costs.drinkPackages.tiers.some((tier) => tier.priceEntryRequired && tier.pricePerDay === 0)
             ? `${displayName} prices one or more beverage packages dynamically by sailing. Choose the package and enter the current all-in per-person daily quote shown for your booking; CruiseKit will not turn a $0 placeholder into a fake public price. ${costs.drinkPackages.notes || ""}`
-            : `${displayName} offers ${costs.drinkPackages.tiers.length} drink package tier${costs.drinkPackages.tiers.length > 1 ? "s" : ""}. ${costs.drinkPackages.tiers.map((t) => `The ${t.name} is ${t.billingUnit === "purchase" ? `$${t.pricePerPurchase?.toFixed(2)} per fixed purchase` : `$${t.pricePerDay.toFixed(2)}/day per adult`}${t.onboardPricePerDay !== undefined ? ` before sailing or $${t.onboardPricePerDay.toFixed(2)}/day onboard` : ""}`).join(". ")}. ${costs.drinkPackages.notes || ""}`
+            : `${displayName} offers ${costs.drinkPackages.tiers.length} drink package tier${costs.drinkPackages.tiers.length > 1 ? "s" : ""}. ${costs.drinkPackages.tiers.map((t) => `The ${t.name} is ${t.billingUnit === "purchase" ? `$${t.pricePerPurchase?.toFixed(2)} per fixed purchase` : `$${t.pricePerDay.toFixed(2)}/day per adult${t.priceEntryRequired ? " as a base price; see today's total with the cruise line" : ""}`}${t.onboardPricePerDay !== undefined ? ` before sailing or $${t.onboardPricePerDay.toFixed(2)}/day onboard` : ""}`).join(". ")}. ${costs.drinkPackages.notes || ""}`
           : `${displayName} does not offer traditional unlimited drink packages. ${costs.drinkPackages.notes || ""}`,
     },
     {

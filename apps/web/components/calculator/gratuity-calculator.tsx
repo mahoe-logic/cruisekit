@@ -7,7 +7,7 @@ type Option = { id: string; line: string; fact: PriceFact };
 
 const OPTIONS: Option[] = [
   { id: "royal-standard", line: "Royal Caribbean — standard stateroom", fact: PRICE_FACTS.royalCaribbeanStandardGratuity },
-  { id: "royal-suite", line: "Royal Caribbean — Grand Suite and above", fact: PRICE_FACTS.royalCaribbeanSuiteGratuity },
+  { id: "royal-suite", line: "Royal Caribbean — any suite, including Junior Suites", fact: PRICE_FACTS.royalCaribbeanSuiteGratuity },
   { id: "carnival-standard", line: "Carnival — standard stateroom", fact: PRICE_FACTS.carnivalStandardGratuity },
   { id: "carnival-suite", line: "Carnival — suite", fact: PRICE_FACTS.carnivalSuiteGratuity },
   { id: "ncl-standard", line: "Norwegian — Club Balcony Suite and below", fact: PRICE_FACTS.nclStandardGratuity },

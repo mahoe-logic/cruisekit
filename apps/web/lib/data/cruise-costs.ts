@@ -1,5 +1,5 @@
 import type { CruiseLineCosts } from "@cruise/shared/types";
-import { PRICE_FACTS } from "./price-facts";
+import { PRICE_FACTS, usd } from "./price-facts";
 
 /**
  * Cruise line cost pricing database.
@@ -121,8 +121,12 @@ export const CRUISE_LINE_COSTS: Record<string, CruiseLineCosts> = {
         },
         {
           name: "Bottomless Bubbles",
+          rateQualifier: "starting-at",
+          sourceUrl: PRICE_FACTS.carnivalBottomlessBubblesAdult.sourceUrl,
+          sourceCheckedAt: PRICE_FACTS.carnivalBottomlessBubblesAdult.retrievedAt,
+          recheckBy: PRICE_FACTS.carnivalBottomlessBubblesAdult.recheckBy,
           pricePerDay: PRICE_FACTS.carnivalBottomlessBubblesAdult.amount,
-          description: "Unlimited fountain sodas (adult pricing)",
+          description: "Unlimited fountain sodas (adult starting price; + 20% service charge)",
         },
       ],
       includedFree: false,
@@ -319,7 +323,7 @@ export const CRUISE_LINE_COSTS: Record<string, CruiseLineCosts> = {
         name: "Free at Sea",
         pricePerDay: 0,
         includes: [
-          "Open bar (mandatory $28.50/day gratuity per guest 21+, pre-cruise rate; $12.50/day soda package for ages 3-20)",
+          "Open bar (mandatory $28.50/day gratuity per guest 21+, pre-cruise rate; see Norwegian for today's soda package price for guests under 21)",
           "3 specialty dining meals",
           "150 WiFi minutes",
           "$50 shore excursion credit (guest 1)",
@@ -569,17 +573,21 @@ export const CRUISE_LINE_COSTS: Record<string, CruiseLineCosts> = {
         },
         {
           name: "Plus Beverage Package (drinks only)",
+          sourceUrl: PRICE_FACTS.princessPlusBeverage.sourceUrl,
           pricePerDay: PRICE_FACTS.princessPlusBeverage.amount,
+          priceEntryRequired: true,
           description:
-            "Standalone Plus drinks package without the bundle; crew appreciation and Wi-Fi are charged separately (+ 20% service charge).",
-          verificationStatus: "official",
+            `Standalone Plus drinks package without the bundle: base price ${usd(PRICE_FACTS.princessPlusBeverage.amount)}/day before the service charge. Crew appreciation and Wi-Fi are charged separately.`,
+          verificationStatus: "corroborated",
         },
         {
           name: "Premier Beverage Package (drinks only)",
+          sourceUrl: PRICE_FACTS.princessPremierBeverage.sourceUrl,
           pricePerDay: PRICE_FACTS.princessPremierBeverage.amount,
+          priceEntryRequired: true,
           description:
-            "Standalone Premier drinks package without the bundle; crew appreciation and Wi-Fi are charged separately (+ 20% service charge).",
-          verificationStatus: "official",
+            `Standalone Premier drinks package without the bundle: base price ${usd(PRICE_FACTS.princessPremierBeverage.amount)}/day before the service charge. Crew appreciation and Wi-Fi are charged separately.`,
+          verificationStatus: "corroborated",
         },
         {
           name: "Zero-Alcohol Package",
@@ -776,7 +784,7 @@ export const CRUISE_LINE_COSTS: Record<string, CruiseLineCosts> = {
           "$100 shore excursion credit",
         ],
         description:
-          "Value bundle including Signature beverages, basic WiFi, one specialty dinner, and $100 excursion credit.",
+          `Value bundle including Signature beverages, basic WiFi, one specialty dinner, and $100 excursion credit. ${usd(PRICE_FACTS.hollandAmericaHaveItAll.amount)}/day before the cruise in general; ${usd(PRICE_FACTS.hollandAmericaHaveItAllBeforeSummer2027.amount)}/day for cruises departing before Summer 2027.`,
       },
     ],
     notes:

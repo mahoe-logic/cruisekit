@@ -1337,6 +1337,7 @@ export default function CalculatorForm({
                               <p className="mt-1 text-[11px] text-gray-500">
                                 {primaryLineId === "celebrity"
                                   ? "Celebrity prices vary by ship, itinerary, and sailing length; CruiseKit will not invent a fixed rate."
+                                  : primaryLineId === "princess" ? "Enter today's all-in price from Princess to add this package to your total."
                                   : primaryLineId === "norwegian" ? "Legacy rate unavailable: current official terms no longer verify it. Use your booking confirmation." : "The stored rate is unavailable or varies by sailing; use your current booking quote."}
                               </p>
                             </div>
@@ -1348,6 +1349,7 @@ export default function CalculatorForm({
                             </div>
                           )}
                           {selectedDrinkTier && <p className="mt-2 text-xs leading-5 text-gray-600">{selectedDrinkTier.description}</p>}
+                          {selectedDrinkTier?.priceEntryRequired && selectedDrinkTier.sourceUrl && <p className="mt-2 text-xs text-gray-500"><a href={selectedDrinkTier.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">See today&apos;s price</a></p>}
                           {selectedDrinkTier?.sourceCheckedAt && <p className="mt-2 text-xs text-gray-500">Source checked {formatFactDate(selectedDrinkTier.sourceCheckedAt)}; recheck by {selectedDrinkTier.recheckBy}. <a href={selectedDrinkTier.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">Official source</a></p>}
                           {costs.drinkPackages.notes && <p className="mt-2 text-xs leading-5 text-gray-500">{costs.drinkPackages.notes}</p>}
                           {drinkPricePair && !packagePriceNeedsQuote(selectedDrinkTier!) && (
