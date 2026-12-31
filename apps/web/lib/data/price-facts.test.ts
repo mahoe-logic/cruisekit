@@ -16,6 +16,7 @@ import { CRUISE_LINE_COSTS } from "./cruise-costs";
 import { BLOG_POSTS, getBlogPostBySlug } from "./blog-posts";
 import { usd } from "./price-facts";
 import { drinkPackageData } from "./drink-package-calculator";
+import { dayAfter } from "../testing/price-facts-clock";
 
 describe("material price fact governance", () => {
   it("has unique record IDs and source links", () => {
@@ -24,12 +25,6 @@ describe("material price fact governance", () => {
     expect(
       MATERIAL_PRICE_FACTS.every((fact) => fact.sourceUrl.startsWith("https://")),
     ).toBe(true);
-  });
-
-  it("fails CI when a material fact passes its recheck date", () => {
-    expect(MATERIAL_PRICE_FACTS.filter((fact) => priceFactIsStale(fact))).toEqual(
-      [],
-    );
   });
 
   it("uses the rechecked official MSC schedule with the booking cohort", () => {
@@ -47,9 +42,12 @@ describe("material price fact governance", () => {
     expect(CRUISE_LINE_COSTS.norwegian.drinkPackages.tiers.find(t => t.name.startsWith("More at Sea"))).toMatchObject({pricePerDay: 0, priceEntryRequired: true});
   });
 
-  it("still fails freshness for any active fact after its exact recheck boundary", () => {
-    expect(priceFactIsStale(PRICE_FACTS.nclFreeAtSeaAdult, "2027-01-28")).toBe(false);
-    expect(priceFactIsStale(PRICE_FACTS.nclFreeAtSeaAdult, "2027-01-29")).toBe(true);
+  // Whether today's facts are overdue is checked in price-facts.freshness.test.ts.
+  it("marks every active fact stale the day after its recheck date, not before", () => {
+    for (const fact of MATERIAL_PRICE_FACTS) {
+      expect(priceFactIsStale(fact, fact.recheckBy)).toBe(false);
+      expect(priceFactIsStale(fact, dayAfter(fact.recheckBy))).toBe(true);
+    }
   });
 
   it("keeps official pre-purchase and onboard facts paired without duplicating amounts in UI code", () => {
